@@ -17,6 +17,30 @@
     .wrap { max-width: 900px; margin: 0 auto; }
     h1 { margin: 0 0 8px; font-size: 28px; color: #f8fafc; }
     p.sub { margin: 0 0 28px; color: #94a3b8; font-size: 15px; }
+    .grid { display: flex; flex-wrap: wrap; gap: 16px; }
+    .card {
+      display: block;
+      width: 280px;
+      padding: 18px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover { border-color: #38bdf8; background: #26354d; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .title { font-size: 17px; font-weight: 700; color: #f8fafc; margin-bottom: 6px; }
+    .meta { font-size: 12px; color: #94a3b8; }
     .empty {
       padding: 28px;
       background: #1e293b;
@@ -31,7 +55,9 @@
   <div class="wrap">
     <h1>Antigravity 웹 미리보기 허브</h1>
     <p class="sub">집 PC의 Antigravity가 빌드해 자동 배포한 웹사이트 목록입니다. (Chromium 112 호환)</p>
-    <div class="empty">아직 배포된 웹사이트 미리보기가 없습니다. GitHub Issue에 웹사이트 제작을 요청하면 여기에 자동으로 표시됩니다!</div>
+    <div class="grid">
+      <a class="card" href="issue-1/"><div class="badge">Issue #1</div><div class="title">다크모드 디지털 시계</div><div class="meta">/issue-1/ · 2026-12-30 18:51 KST</div></a>
+    </div>
   </div>
 </body>
 </html>

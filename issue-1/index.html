@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>다크모드 디지털 시계</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-accent="cyan">
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="clock-card" aria-label="디지털 시계">
+      <header class="card-top">
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="timezone-label">로컬 시간</span>
+        </span>
+        <span class="date-text" id="date-display">----년 --월 --일 ---요일</span>
+      </header>
+
+      <div class="time-wrap" role="timer" aria-live="polite" aria-atomic="true">
+        <span class="period-badge" id="period-display" hidden>오전</span>
+        <div class="time-digits">
+          <span class="digit-group" id="hours-display">00</span>
+          <span class="colon" id="colon-hm" aria-hidden="true">:</span>
+          <span class="digit-group" id="minutes-display">00</span>
+          <span class="seconds-wrap" id="seconds-wrap">
+            <span class="colon colon-sec" id="colon-ms" aria-hidden="true">:</span>
+            <span class="digit-group seconds" id="seconds-display">00</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-bar" id="second-progress"></div>
+      </div>
+
+      <footer class="controls">
+        <div class="control-group" role="group" aria-label="표시 설정">
+          <button type="button" class="btn" id="toggle-format" aria-pressed="true">
+            24시간제
+          </button>
+          <button type="button" class="btn" id="toggle-seconds" aria-pressed="true">
+            초 표시
+          </button>
+          <button type="button" class="btn" id="toggle-fullscreen" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+              <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+              <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+              <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+            </svg>
+            <span id="fullscreen-label">전체화면</span>
+          </button>
+        </div>
+
+        <div class="accent-group" role="group" aria-label="강조 색상 선택">
+          <button type="button" class="swatch swatch-cyan" data-accent="cyan" title="시안" aria-label="시안 테마" aria-pressed="true"></button>
+          <button type="button" class="swatch swatch-emerald" data-accent="emerald" title="에메랄드" aria-label="에메랄드 테마" aria-pressed="false"></button>
+          <button type="button" class="swatch swatch-amber" data-accent="amber" title="앰버" aria-label="앰버 테마" aria-pressed="false"></button>
+          <button type="button" class="swatch swatch-violet" data-accent="violet" title="바이올렛" aria-label="바이올렛 테마" aria-pressed="false"></button>
+        </div>
+      </footer>
+    </section>
+
+    <p class="hint">
+      단축키: <kbd>H</kbd> 12/24시간 · <kbd>S</kbd> 초 표시 · <kbd>F</kbd> 전체화면
+    </p>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
